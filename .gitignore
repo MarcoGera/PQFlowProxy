@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+.idea/
+local.properties
+build/
+*/build/
+captures/
+*.iml
+.DS_Store
+
+# Готовые APK храним только в каталоге релизов.
+*.apk
+!releases/**/*.apk

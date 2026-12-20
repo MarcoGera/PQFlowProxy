@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PQFlowProxy</string>
+
+    <string name="tab_flow">Поток</string>
+    <string name="tab_tune">Настройки</string>
+    <string name="tab_about">О приложении</string>
+
+    <string name="flow_title">Поток Telegram</string>
+    <string name="flow_subtitle">Локальный MTProto-прокси с маршрутизацией через WebSocket</string>
+    <string name="running">Прокси активен</string>
+    <string name="idle">Прокси выключен</string>
+    <string name="tap_start">Нажмите, чтобы запустить</string>
+    <string name="tap_stop">Нажмите, чтобы остановить</string>
+
+    <string name="link_title">Ссылка подключения</string>
+    <string name="apply">Применить</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+
+    <string name="node_client">Клиент</string>
+    <string name="node_proxy">Прокси</string>
+    <string name="node_cloud">Cloudflare</string>
+    <string name="node_dc">DC</string>
+    <string name="chip_port">Порт %1$s</string>
+    <string name="chip_pool">Пул ×%1$d</string>
+    <string name="chip_cf">CF включён</string>
+    <string name="chip_direct">Прямой режим</string>
+
+    <string name="tune_title">Настройки потока</string>
+    <string name="group_connection">Подключение</string>
+    <string name="group_route">Маршрут</string>
+    <string name="group_system">Система</string>
+    <string name="field_port">Порт</string>
+    <string name="field_bind">Адрес прослушивания</string>
+    <string name="field_domain">CF-домен (необязательно)</string>
+    <string name="field_domain_hint">Оставьте пустым для автоматического выбора</string>
+    <string name="switch_cf">Cloudflare маршрут</string>
+    <string name="switch_dc_auto">Авто DC</string>
+    <string name="pool_label">Размер пула WS: %1$d</string>
+    <string name="switch_boot">Запуск после перезагрузки</string>
+    <string name="theme_system">Система</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Настройки сохранены</string>
+
+    <string name="about_title">О PQFlowProxy</string>
+    <string name="about_text">PQFlowProxy — собственная реализация интерфейса для локального MTProto-прокси. Приложение поднимает прокси на устройстве и передаёт трафик Telegram через WebSocket-транспорт.</string>
+    <string name="about_route">Маршрут: Telegram → локальный прокси → WebSocket/WSS → дата-центр Telegram. Данные MTProto остаются зашифрованными.</string>
+    <string name="version">Версия %1$s</string>
+
+    <string name="no_client">Telegram-клиент не найден</string>
+    <string name="choose_client">Выберите клиент</string>
+    <string name="open_failed">Не удалось открыть клиент</string>
+
+    <string name="notification_channel">Фоновый прокси</string>
+    <string name="notification_starting">Запуск прокси…</string>
+    <string name="notification_running">Прокси работает</string>
+    <string name="notification_traffic">Трафик ↑%1$s ↓%2$s · порт %3$s</string>
+    <string name="stop">Остановить</string>
+    <string name="port_busy">Порт %1$d занят, выберите другой</string>
+    <string name="start_failed">Ошибка запуска (код %1$d)</string>
+    <string name="start_error">Ошибка запуска: %1$s</string>
+</resources>

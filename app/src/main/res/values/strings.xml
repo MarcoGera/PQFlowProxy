@@ -4,7 +4,8 @@
 
     <string name="tab_flow">Поток</string>
     <string name="tab_tune">Настройки</string>
-    <string name="tab_about">О приложении</string>
+    <string name="tab_about">Info</string>
+    <string name="tab_log">Log</string>
 
     <string name="flow_title">Поток Telegram</string>
     <string name="flow_subtitle">Локальный MTProto-прокси с маршрутизацией через WebSocket</string>
@@ -39,16 +40,59 @@
     <string name="switch_dc_auto">Авто DC</string>
     <string name="pool_label">Размер пула WS: %1$d</string>
     <string name="switch_boot">Запуск после перезагрузки</string>
-    <string name="theme_system">Система</string>
-    <string name="theme_light">Светлая</string>
-    <string name="theme_dark">Тёмная</string>
+    <string name="theme_section">Тема оформления</string>
+    <string name="theme_light">Океан</string>
+    <string name="theme_dark">Чёрная</string>
+    <string name="theme_ocean">Океан</string>
+    <string name="theme_black">Чёрная</string>
+    <string name="theme_aurora">Аврора</string>
+    <string name="theme_neon">Неон</string>
+    <string name="theme_sunset">Закат</string>
+    <string name="theme_sakura">Сакура</string>
+    <string name="theme_mint">Мята</string>
+    <string name="theme_emerald">Изумруд</string>
+    <string name="theme_gold">Золото</string>
+    <string name="theme_rose">Розовая</string>
+    <string name="theme_cosmos">Космос</string>
+    <string name="theme_lava">Лава</string>
+    <string name="theme_pq">PQ</string>
+    <string name="theme_sand">Песок</string>
+    <string name="theme_volt">Вольт</string>
     <string name="save">Сохранить</string>
     <string name="saved">Настройки сохранены</string>
 
-    <string name="about_title">О PQFlowProxy</string>
+    <string name="about_title">Info</string>
     <string name="about_text">PQFlowProxy — собственная реализация интерфейса для локального MTProto-прокси. Приложение поднимает прокси на устройстве и передаёт трафик Telegram через WebSocket-транспорт.</string>
     <string name="about_route">Маршрут: Telegram → локальный прокси → WebSocket/WSS → дата-центр Telegram. Данные MTProto остаются зашифрованными.</string>
     <string name="version">Версия %1$s</string>
+    <string name="about_links">Ссылки</string>
+    <string name="about_repo">Репозиторий GitHub</string>
+    <string name="about_apk">APK релиза</string>
+    <string name="about_releases">Страница релизов</string>
+    <string name="update_check">Обновить</string>
+    <string name="update_banner_title">Доступна версия %1$s</string>
+    <string name="update_banner_close">Скрыть</string>
+    <string name="update_checking">Проверка обновления…</string>
+    <string name="update_current">Установлена актуальная версия</string>
+    <string name="update_available">Доступна версия %1$s</string>
+    <string name="update_download">Скачать и установить</string>
+    <string name="update_downloading">Загрузка APK…</string>
+    <string name="update_error">Не удалось проверить обновление</string>
+    <string name="update_download_error">Не удалось скачать APK</string>
+    <string name="update_install_error">Не удалось открыть установщик</string>
+    <string name="badge_running">АКТИВЕН</string>
+    <string name="badge_idle">ВЫКЛЮЧЕН</string>
+
+    <string name="log_title">Логи подключения</string>
+    <string name="log_subtitle">События прокси и ядра PQFlowProxy</string>
+    <string name="log_clear">Очистить</string>
+    <string name="log_refresh">Обновить</string>
+    <string name="log_copy">Копировать</string>
+    <string name="log_copied">Логи скопированы</string>
+    <string name="log_empty">Логи появятся после запуска прокси</string>
+    <string name="log_filter_all">Все</string>
+    <string name="log_filter_info">Инфо</string>
+    <string name="log_filter_errors">Ошибки</string>
 
     <string name="no_client">Telegram-клиент не найден</string>
     <string name="choose_client">Выберите клиент</string>

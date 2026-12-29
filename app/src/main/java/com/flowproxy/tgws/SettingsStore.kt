@@ -39,7 +39,10 @@ class SettingsStore(private val context: Context) {
     val dcAuto: Flow<Boolean> = context.flowPrefs.data.map { it[Keys.DC_AUTO] ?: true }
     val dc2: Flow<String> = context.flowPrefs.data.map { it[Keys.DC2] ?: "149.154.167.220" }
     val dc4: Flow<String> = context.flowPrefs.data.map { it[Keys.DC4] ?: "149.154.167.220" }
-    val theme: Flow<String> = context.flowPrefs.data.map { it[Keys.THEME] ?: "system" }
+    val theme: Flow<String> = context.flowPrefs.data.map {
+        val saved = it[Keys.THEME] ?: "dark"
+        if (saved == "system") "dark" else saved
+    }
 
     suspend fun ensureSecret(): String {
         val current = secret.first().trim()

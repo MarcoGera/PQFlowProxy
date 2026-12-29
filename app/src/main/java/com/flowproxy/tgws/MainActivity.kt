@@ -11,13 +11,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import androidx.core.view.WindowCompat
+import com.flowproxy.tgws.ReleaseUpdater
 import com.flowproxy.tgws.ui.FlowScreen
 import com.flowproxy.tgws.ui.FlowTheme
 
@@ -37,8 +42,16 @@ class MainActivity : ComponentActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         setContent {
+            LaunchedEffect(Unit) {
+                lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    while (true) {
+                        ReleaseUpdater.checkForUpdate()
+                        delay(30 * 60 * 1000L)
+                    }
+                }
+            }
             val store = remember { SettingsStore(this) }
-            val theme by store.theme.collectAsStateWithLifecycle(initialValue = "system")
+            val theme by store.theme.collectAsStateWithLifecycle(initialValue = "dark")
             FlowTheme(theme) {
                 Box(
                     Modifier

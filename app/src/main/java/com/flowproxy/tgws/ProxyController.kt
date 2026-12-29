@@ -24,6 +24,11 @@ object ProxyController {
             if (dc4.isNotBlank()) add("4:$dc4")
         }.joinToString(",")
 
+        AppLog.i(
+            "Запуск: $bind:$port · пул=$pool · CF=${if (cf) "вкл" else "выкл"}" +
+                (if (cf && domain.isNotBlank()) " · домен=$domain" else "") +
+                " · DC=${dcIps.ifBlank { "авто" }}"
+        )
         ContextCompat.startForegroundService(
             context,
             Intent(context, ProxyService::class.java).apply {
@@ -40,6 +45,7 @@ object ProxyController {
     }
 
     fun stop(context: Context) {
+        AppLog.i("Запрос на остановку прокси")
         context.startService(Intent(context, ProxyService::class.java).apply {
             action = ProxyService.ACTION_STOP
         })

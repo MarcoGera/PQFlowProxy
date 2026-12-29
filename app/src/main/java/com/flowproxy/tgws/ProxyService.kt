@@ -10,7 +10,6 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
-import android.util.Log
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.CoroutineScope
@@ -92,6 +91,7 @@ class ProxyService : Service() {
         Thread {
             try {
                 if (!portAvailable(bind, port)) {
+                    AppLog.e("Порт $port занят на $bind")
                     scope.launch(Dispatchers.Main) {
                         Toast.makeText(this@ProxyService, getString(R.string.port_busy, port), Toast.LENGTH_SHORT).show()
                         updateNotification(getString(R.string.port_busy, port))
@@ -100,6 +100,7 @@ class ProxyService : Service() {
                     return@Thread
                 }
 
+                AppLog.d("Конфигурация ядра: pool=$pool cf=$cf domain=${domain.ifBlank { "auto" }}")
                 NativeProxy.configure(
                     poolSize = pool,
                     cfEnabled = cf,
@@ -110,16 +111,16 @@ class ProxyService : Service() {
                 if (result == 0) {
                     running = true
                     _isRunning.value = true
-                    Log.i(TAG, "Proxy started on $bind:$port pool=$pool cf=$cf")
+                    AppLog.i("Прокси запущен на $bind:$port")
                     updateNotification(getString(R.string.notification_running))
                     startStatsLoop(port)
                 } else {
-                    Log.e(TAG, "Native start failed: $result")
+                    AppLog.e("Ошибка запуска ядра, код $result")
                     updateNotification(getString(R.string.start_failed, result))
                     stopSelf()
                 }
             } catch (e: Throwable) {
-                Log.e(TAG, "Start error", e)
+                AppLog.e("Ошибка запуска: ${e.javaClass.simpleName}: ${e.message.orEmpty()}")
                 updateNotification(getString(R.string.start_error, e.message.orEmpty()))
                 stopSelf()
             }
@@ -135,6 +136,7 @@ class ProxyService : Service() {
                     val stats = NativeProxy.stats() ?: continue
                     val up = extract(stats, "up=")
                     val down = extract(stats, "down=")
+                    AppLog.d("Трафик ↑$up ↓$down · порт $port")
                     updateNotification(getString(R.string.notification_traffic, up, down, port))
                 } catch (_: Exception) {
                 }
@@ -163,8 +165,9 @@ class ProxyService : Service() {
         _isRunning.value = false
         statsJob?.cancel()
         statsJob = null
+        AppLog.i("Остановка прокси, вызов StopProxy")
         Thread {
-            try { NativeProxy.stop() } catch (e: Exception) { Log.w(TAG, "Stop error", e) }
+            try { NativeProxy.stop() } catch (e: Exception) { AppLog.e("Ошибка остановки: ${e.message.orEmpty()}") }
             releaseWakeLock()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
